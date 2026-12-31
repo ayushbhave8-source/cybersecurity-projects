@@ -1,0 +1,13 @@
+``` 1. Brute force: 5+ failures in 5 minutes ```
+index=main source="logs.csv" event_id=4625
+| bin _time span=5m
+| stats count values(user) AS users BY _time ip
+| where count>=5
+
+``` 2. Dashboard: logons over time ```
+index=main source="logs.csv"
+| timechart count BY event_id
+
+``` 3. Dashboard: top failing IPs ```
+index=main source="logs.csv" event_id=4625
+| top limit=10 ip
